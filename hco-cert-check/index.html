@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Halal Certificate Check · demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2A24;--muted:#5F6B64;--line:#DDE3DF;--bg:#F6F8F6;--green:#11663F;--green2:#E3F1E8;--amber:#9A5B00;--amber2:#FCF0DC;--red:#B42318;--red2:#FDE7E5;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+.demo{background:#1F2A24;color:#E8EDE9;font-size:12.5px;text-align:center;padding:7px 12px}
+.demo b{color:#fff}
+header{background:var(--green);color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.01em}
+.logo .tick{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-size:18px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px;opacity:.85}
+nav a.on,nav a:hover{background:rgba(255,255,255,.16);opacity:1}
+.hero{padding:26px 0 34px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+.hero p{margin:0 0 18px;color:#D6EADF;max-width:640px}
+.search{display:flex;gap:8px;background:#fff;border-radius:12px;padding:6px}
+.search input{flex:1;border:0;font:inherit;padding:10px 12px;outline:none;min-width:0}
+.search button,.btn{background:var(--green);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:800;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn.red{background:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chip.on{background:#fff;color:var(--green)}
+main{padding:24px 0 60px}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.row:hover{border-color:var(--green)}
+.row h3{margin:0;font-size:16px}
+.row .meta{color:var(--muted);font-size:13.5px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px;white-space:nowrap}
+.badge.valid{background:var(--green2);color:var(--green)}
+.badge.expired{background:var(--amber2);color:var(--amber)}
+.badge.suspended{background:var(--red2);color:var(--red)}
+.cert{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.status{border-radius:14px;padding:22px;text-align:center;margin-bottom:16px}
+.status .big{font-size:30px;font-weight:800;line-height:1.1}
+.status.valid{background:var(--green2);color:var(--green)}
+.status.expired{background:var(--amber2);color:var(--amber)}
+.status.suspended{background:var(--red2);color:var(--red)}
+.status .sub{color:var(--ink);margin-top:6px;font-size:14px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;margin:0}
+dt{color:var(--muted);font-size:13.5px}dd{margin:0;font-weight:700}
+h2{font-size:20px;margin:0 0 12px}
+h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:18px 0 8px}
+ul.scope{margin:0;padding-left:18px}
+.phone{width:270px;margin:0 auto;border:10px solid #1F2A24;border-radius:34px;background:#fff;overflow:hidden}
+.phone .bar{background:var(--green);color:#fff;font-size:12px;font-weight:800;padding:10px 14px}
+.phone .in{padding:14px}
+.phone .status{padding:16px;margin-bottom:10px}.phone .status .big{font-size:22px}
+.small{font-size:13px;color:var(--muted)}
+.back{background:none;border:0;color:var(--green);font:inherit;font-weight:800;cursor:pointer;padding:0;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{background:#EEF2EF;text-align:left;padding:9px 12px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+textarea,select,input.f{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+.ok{background:var(--green2);color:var(--green);padding:12px 14px;border-radius:10px;font-weight:700;margin-top:12px}
+.note{background:#fff;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--muted);margin:0 0 18px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
+@media(max-width:760px){.cert,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}dl{grid-template-columns:120px 1fr}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> built by AYD Technologies. All businesses, people and certificates here are made up.</div>
+<header><div class="wrap">
+  <div class="top">
+    <div class="logo"><span class="tick">✓</span>Halal Certificate Check</div>
+    <nav>
+      <a href="#/" data-nav="search">Check a business</a>
+      <a href="#/scan/DEMO-0142" data-nav="scan">Scan a certificate</a>
+      <a href="#/report" data-nav="report">Report a concern</a>
+      <a href="#/staff" data-nav="staff">Certifier view</a>
+    </nav>
+  </div>
+  <div class="hero" id="hero">
+    <h1>Is this business really halal certified?</h1>
+    <p>Search by business name, town, postcode or certificate number. You see whether the certificate is valid today, what it covers and when it ends.</p>
+    <div class="search"><input id="q" placeholder="e.g. Grill House, Leicester, B66 or DEMO-0142" autocomplete="off"><button id="go">Check</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Demo · Halal Certificate Check · built by AYD Technologies · sample data only</footer>
+
+<script>
+const TODAY = new Date('2026-11-27');
+const B = [
+ {id:'DEMO-0142',name:'Al-Noor Grill House',type:'Restaurant',town:'Leicester',pc:'LE5 3AB',scope:['Grilled chicken and lamb','Burgers and wraps','Desserts'],supplier:'Midlands Poultry Ltd (certified)',issued:'2026-03-01',expires:'2027-02-28',audit:'2026-09-14',status:'valid',slaughter:'Hand slaughter, no stunning'},
+ {id:'DEMO-0117',name:'Green Lane Butchers',type:'Butcher',town:'Birmingham',pc:'B10 0AS',scope:['Fresh lamb, beef and chicken','Marinated meats'],supplier:'West Mercia Abattoir (certified)',issued:'2025-12-10',expires:'2026-12-09',audit:'2026-06-20',status:'valid',slaughter:'Hand slaughter, no stunning'},
+ {id:'DEMO-0098',name:'Spice Route Kitchen',type:'Restaurant',town:'Manchester',pc:'M14 5QL',scope:['Curries and biryani','Tandoori grills'],supplier:'Northern Halal Meats (certified)',issued:'2025-10-01',expires:'2026-09-30',audit:'2026-03-02',status:'expired',slaughter:'Hand slaughter, no stunning'},
+ {id:'DEMO-0156',name:'Barakah Foods Ltd',type:'Manufacturer',town:'Bradford',pc:'BD3 9LT',scope:['Frozen samosas','Ready meals (chicken, lamb)'],supplier:'Own supply chain, audited',issued:'2026-05-15',expires:'2027-05-14',audit:'2026-10-03',status:'valid',slaughter:'Reversible stunning accepted (declared)'},
+ {id:'DEMO-0131',name:'Olive & Ember Pizza',type:'Restaurant',town:'London',pc:'E1 6RF',scope:['Pizzas with halal meat toppings'],supplier:'Capital Halal Wholesale (certified)',issued:'2026-01-20',expires:'2027-01-19',audit:'2026-07-11',status:'suspended',reason:'Supplier not approved. Under review since 18 Nov 2026.',slaughter:'Hand slaughter, no stunning'},
+ {id:'DEMO-0163',name:'Pure Glow Cosmetics',type:'Cosmetics',town:'Birmingham',pc:'B21 9RY',scope:['Moisturisers','Lip balms'],supplier:'Ingredients reviewed per batch',issued:'2026-06-01',expires:'2027-05-31',audit:'2026-06-01',status:'valid'},
+ {id:'DEMO-0109',name:'Crescent Bakery',type:'Bakery',town:'Leicester',pc:'LE4 6HX',scope:['Breads and cakes','Gelatine-free sweets'],supplier:'Ingredients reviewed',issued:'2025-12-20',expires:'2026-12-19',audit:'2026-06-08',status:'valid'},
+ {id:'DEMO-0124',name:'Medina Meats Wholesale',type:'Wholesaler',town:'Birmingham',pc:'B8 1QR',scope:['Wholesale lamb and chicken to restaurants'],supplier:'West Mercia Abattoir (certified)',issued:'2025-12-01',expires:'2026-12-14',audit:'2026-05-30',status:'valid',slaughter:'Hand slaughter, no stunning'},
+ {id:'DEMO-0171',name:'Gulf Export Poultry Ltd',type:'Exporter',town:'Smethwick',pc:'B66 1AA',scope:['Frozen whole chicken for export to the GCC'],supplier:'Own processing plant, audited',issued:'2026-08-01',expires:'2027-07-31',audit:'2026-08-01',status:'valid',slaughter:'Hand slaughter, no stunning',markets:'GCC (UAE, Saudi Arabia, Qatar)'},
+ {id:'DEMO-0088',name:'Chick Street',type:'Restaurant',town:'Coventry',pc:'CV1 2GT',scope:['Fried chicken','Burgers'],supplier:'Midlands Poultry Ltd (certified)',issued:'2025-08-15',expires:'2026-08-14',audit:'2026-02-10',status:'expired',slaughter:'Reversible stunning accepted (declared)'},
+ {id:'DEMO-0149',name:'Saffron Tea House',type:'Café',town:'Leicester',pc:'LE2 0QS',scope:['Sweets and pastries','Hot drinks'],supplier:'Ingredients reviewed',issued:'2026-04-02',expires:'2027-04-01',audit:'2026-10-21',status:'valid'},
+ {id:'DEMO-0135',name:'Nur Supplements',type:'Supplements',town:'London',pc:'NW10 7PL',scope:['Vitamin D3 capsules (bovine gelatine, certified)'],supplier:'Capsule supplier certified',issued:'2026-02-11',expires:'2027-02-10',audit:'2026-08-19',status:'valid'}
+];
+const REPORTS = [
+ {when:'25 Nov 2026',what:'Shop showing the certifier logo in its window',where:'Kebab shop, Dudley Road, Birmingham',match:'No certificate found under this name',state:'New'},
+ {when:'22 Nov 2026',what:'Expired certificate still on display',where:'Spice Route Kitchen, Manchester',match:'DEMO-0098 (expired 30 Sep 2026)',state:'Letter sent'},
+ {when:'18 Nov 2026',what:'Delivery from an unknown supplier',where:'Olive & Ember Pizza, London',match:'DEMO-0131',state:'Certificate suspended'}
+];
+const fmt = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const days = d => Math.round((new Date(d)-TODAY)/864e5);
+const LBL = {valid:'✓ Valid',expired:'! Expired',suspended:'✕ Suspended'};
+const BIG = {valid:'Certificate valid',expired:'Certificate expired',suspended:'Certificate suspended'};
+let filter = 'All', query = '';
+const types = ['All',...new Set(B.map(b=>b.type))];
+const app = document.getElementById('app'), hero = document.getElementById('hero');
+
+function chips(){document.getElementById('chips').innerHTML = types.map(t=>`<button class="chip ${t===filter?'on':''}" data-t="${t}">${t}</button>`).join('')}
+document.getElementById('chips').onclick = e => {if(e.target.dataset.t){filter=e.target.dataset.t;chips();if(location.hash!=='#/'&&location.hash!=='')location.hash='#/';else render()}};
+const q = document.getElementById('q');
+document.getElementById('go').onclick = () => {query=q.value.trim();location.hash='#/';render()};
+q.onkeydown = e => {if(e.key==='Enter'){query=q.value.trim();location.hash='#/';render()}};
+q.oninput = () => {query=q.value.trim();if(location.hash==='#/'||location.hash==='')render()};
+
+function search(){
+  const s = query.toLowerCase();
+  const r = B.filter(b=>(filter==='All'||b.type===filter)&&(!s||[b.name,b.town,b.pc,b.id,b.type].join(' ').toLowerCase().includes(s)));
+  app.innerHTML = `<p class="count">${r.length} result${r.length===1?'':'s'}${s?` for “${esc(query)}”`:''}</p>`+
+   (r.length?`<div class="list">${r.map(b=>`<div class="row" data-id="${b.id}"><div><h3>${b.name}</h3><div class="meta">${b.type} · ${b.town} ${b.pc} · ${b.id} · ${b.status==='valid'?'valid until '+fmt(b.expires):b.status==='expired'?'ended '+fmt(b.expires):'suspended'}</div></div><span class="badge ${b.status}">${LBL[b.status]}</span></div>`).join('')}</div>`
+   :`<div class="card"><h2>No certificate found</h2><p>We could not find a certified business matching “${esc(query)}”. If a business is showing the logo, it may not be certified.</p><a class="btn red" href="#/report">Report a concern</a></div>`);
+}
+function cert(id){
+  const b = B.find(x=>x.id===id); if(!b){app.innerHTML='<div class="card">Certificate not found.</div>';return}
+  const left = days(b.expires);
+  app.innerHTML = `<button class="back" onclick="history.back()">← Back</button>
+  <div class="cert"><div>
+    <div class="status ${b.status}"><div class="big">${BIG[b.status]}</div><div class="sub">${b.status==='valid'?`Valid until ${fmt(b.expires)} (${left} days left)`:b.status==='expired'?`Ended ${fmt(b.expires)}. This business should not display the certificate or logo.`:esc(b.reason)}</div></div>
+    <div class="card"><h2>${b.name}</h2>
+      <dl><dt>Certificate no.</dt><dd>${b.id}</dd><dt>Business type</dt><dd>${b.type}</dd><dt>Address</dt><dd>${b.town}, ${b.pc}</dd>
+      <dt>Issued</dt><dd>${fmt(b.issued)}</dd><dt>Expires</dt><dd>${fmt(b.expires)}</dd><dt>Last audit</dt><dd>${fmt(b.audit)}</dd>
+      ${b.slaughter?`<dt>Slaughter method</dt><dd>${b.slaughter}</dd>`:''}${b.markets?`<dt>Export markets</dt><dd>${b.markets}</dd>`:''}
+      <dt>Supply</dt><dd>${b.supplier}</dd></dl>
+      <h4>What this certificate covers</h4><ul class="scope">${b.scope.map(s=>`<li>${s}</li>`).join('')}</ul>
+      <h4>Something not right?</h4><a class="btn ghost" href="#/report/${b.id}">Report a concern about this business</a>
+    </div></div>
+    <div><div class="card"><h2>What a customer sees</h2><p class="small">Each printed certificate carries a QR code. Scanning it opens this page on the customer's phone, so a photocopied or out-of-date certificate is caught straight away.</p>
+      ${phone(b)}</div></div>
+  </div>`;
+}
+function phone(b){return `<div class="phone"><div class="bar">✓ Halal Certificate Check</div><div class="in"><div class="status ${b.status}"><div class="big">${BIG[b.status]}</div><div class="sub">${b.status==='valid'?'until '+fmt(b.expires):b.status==='expired'?'ended '+fmt(b.expires):'under review'}</div></div><b>${b.name}</b><div class="small">${b.town} · ${b.id}</div><div class="small" style="margin-top:8px">Covers: ${b.scope.join(', ')}</div></div></div>`}
+function scan(id){
+  const pick = ['DEMO-0142','DEMO-0098','DEMO-0131'];
+  const b = B.find(x=>x.id===id)||B[0];
+  app.innerHTML = `<div class="note">Try it: pick a certificate on a restaurant wall and see what the customer's phone shows after scanning the QR code.</div>
+  <div class="grid2"><div class="card"><h2>Certificates on the wall</h2><div class="list">${pick.map(p=>{const x=B.find(y=>y.id===p);return `<div class="row" data-scan="${p}" style="${p===b.id?'border-color:var(--green)':''}"><div><h3>${x.name}</h3><div class="meta">${x.id} · printed certificate with QR code</div></div><span class="btn ghost" style="padding:6px 12px">Scan</span></div>`}).join('')}</div>
+  <p class="small" style="margin-top:14px">The same check works for a buyer, an importer or an inspector: one scan, the live status from the certifier's records.</p></div>
+  <div class="card">${phone(b)}<p style="text-align:center"><a href="#/cert/${b.id}">Open the full certificate page →</a></p></div></div>`;
+}
+function report(id){
+  const b = id && B.find(x=>x.id===id);
+  app.innerHTML = `<div class="grid2"><div class="card"><h2>Report a concern</h2><p class="small">Seen a halal logo where it shouldn't be, an out-of-date certificate, or something that doesn't look right? Tell the certifier. Reports go straight to the certifier's team.</p>
+   <label>Business</label><input class="f" id="rb" value="${b?b.name+' ('+b.id+')':''}" placeholder="Name and address">
+   <label>What did you see?</label><select class="f"><option>Logo displayed but no valid certificate</option><option>Certificate on display has expired</option><option>Products not covered by the certificate</option><option>Something else</option></select>
+   <label>Details</label><textarea rows="4" placeholder="What, where, when. A photo helps."></textarea>
+   <label>Photo (optional)</label><input class="f" type="file" accept="image/*">
+   <p><button class="btn" onclick="this.parentElement.insertAdjacentHTML('afterend','<div class=ok>Thank you. Your report has gone to the certifier\\'s team (reference R-2611-04). This is a demo, so nothing was actually sent.</div>');this.disabled=true">Send report</button></p></div>
+   <div class="card"><h2>Why this matters</h2><p>The most common problems in halal certification are businesses still showing a certifier's logo after their certificate has ended, and logos used by businesses that were never certified.</p><p>Customers are the certifier's best inspectors. Giving them a quick way to check and report protects the certifier's name and every honest business that holds its certificate.</p></div></div>`;
+}
+function staff(){
+  const soon = B.filter(b=>b.status==='valid'&&days(b.expires)<=60).sort((a,b)=>days(a.expires)-days(b.expires));
+  const n = s => B.filter(b=>b.status===s).length;
+  app.innerHTML = `<div class="note">This is the certifier's side. The public pages read from the same records, so when the team suspends or renews a certificate, every QR code shows the change at once.</div>
+  <div class="kpis"><div class="kpi"><b>${n('valid')}</b><span>Valid certificates</span></div><div class="kpi"><b>${soon.length}</b><span>Ending in the next 60 days</span></div><div class="kpi"><b>${n('expired')}</b><span>Expired, still being reported</span></div><div class="kpi"><b>${n('suspended')}</b><span>Suspended</span></div></div>
+  <h2>Renewals due</h2><table><thead><tr><th>Business</th><th>Certificate</th><th>Ends</th><th>Next step</th></tr></thead><tbody>${soon.map(b=>`<tr><td><b>${b.name}</b><br><span class="small">${b.type}, ${b.town}</span></td><td>${b.id}</td><td>${fmt(b.expires)}<br><span class="small">${days(b.expires)} days</span></td><td>${days(b.expires)<=21?'Renewal audit to book':'Reminder email sent'}</td></tr>`).join('')}</tbody></table>
+  <h2 style="margin-top:22px">Reports from the public</h2><table><thead><tr><th>Received</th><th>Report</th><th>Matched to</th><th>Status</th></tr></thead><tbody>${REPORTS.map(r=>`<tr><td>${r.when}</td><td><b>${r.what}</b><br><span class="small">${r.where}</span></td><td>${r.match}</td><td>${r.state}</td></tr>`).join('')}</tbody></table>`;
+}
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+app.onclick = e => {const r=e.target.closest('[data-id]');if(r)location.hash='#/cert/'+r.dataset.id;const s=e.target.closest('[data-scan]');if(s)location.hash='#/scan/'+s.dataset.scan};
+function render(){
+  const [,page,arg] = (location.hash||'#/').split('/');
+  hero.style.display = (!page)?'':'none';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===({'':'search',cert:'search'}[page||'']??page)));
+  if(!page)search(); else if(page==='cert')cert(arg); else if(page==='scan')scan(arg); else if(page==='report')report(arg); else if(page==='staff')staff();
+  window.scrollTo(0,0);
+}
+window.onhashchange = render; chips(); render();
+</script>
+</body>
+</html>

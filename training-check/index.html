@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Halal Training · bookings and certificates · demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22252B;--muted:#626873;--line:#E0E2E6;--bg:#F7F7F5;--navy:#1E3A5F;--navy2:#E6EDF5;--gold:#B08A3E;--green:#11663F;--green2:#E3F1E8;--red:#B42318;--red2:#FDE7E5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+.demo{background:#22252B;color:#E9EAEC;font-size:12.5px;text-align:center;padding:7px 12px}.demo b{color:#fff}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px}.logo span{color:#E3C98E}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;font-size:14px;opacity:.85}
+nav a.on,nav a:hover{background:rgba(255,255,255,.16);opacity:1}
+main{padding:24px 0 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 20px}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.course h3{margin:0 0 4px;font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;margin:0 6px 8px 0;background:var(--navy2);color:var(--navy)}
+.tag.cpd{background:#F6EEDC;color:#7A5A16}
+.small{font-size:13px;color:var(--muted)}
+.dates{display:grid;gap:8px;margin-top:12px}
+.date{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;gap:10px}
+.date b{font-size:14px}.seats{font-size:12.5px;color:var(--muted)}.seats.low{color:var(--red);font-weight:700}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:800;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sm{padding:6px 11px;font-size:13px}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5;cursor:default}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.ok{background:var(--green2);color:var(--green);padding:14px;border-radius:10px;margin-top:14px}
+.ok b{display:block;font-size:16px}
+.search{display:flex;gap:8px}.search input{flex:1}
+.result{border-radius:14px;padding:20px;margin-top:16px}
+.result.valid{background:var(--green2)}.result.bad{background:var(--red2)}
+.result .big{font-size:24px;font-weight:800}.result.valid .big{color:var(--green)}.result.bad .big{color:var(--red)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:7px 12px;margin:12px 0 0}dt{color:var(--muted);font-size:13.5px}dd{margin:0;font-weight:700}
+.certprev{border:2px solid var(--gold);border-radius:6px;padding:22px;text-align:center;background:#FFFDF8;position:relative}
+.certprev .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.certprev .n{font-size:22px;font-weight:800;margin:8px 0}
+.certprev .qr{width:74px;height:74px;margin:12px auto 4px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.certprev .qr i{background:#22252B}.certprev .qr i.w{background:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px}
+th{background:#EFF1F4;text-align:left;padding:9px 12px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.paid{background:var(--green2);color:var(--green)}.pill.inv{background:#F6EEDC;color:#7A5A16}.pill.issued{background:var(--navy2);color:var(--navy)}
+.note{background:#fff;border-left:4px solid var(--navy);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--muted);margin:0 0 18px}
+select.course{width:auto;min-width:260px}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo</b> built by AYD Technologies. Dates, people and certificates are made up. Course names are taken from the public website as examples.</div>
+<header><div class="wrap"><div class="top">
+  <div class="logo">Halal Compliance <span>Training</span></div>
+  <nav><a href="#/" data-nav="">Courses</a><a href="#/check" data-nav="check">Check a certificate</a><a href="#/staff" data-nav="staff">Training team view</a></nav>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer>Demo · built by AYD Technologies · sample data only</footer>
+<script>
+const COURSES = [
+ {id:'hcc-online',name:'Halal Compliance Course',mode:'Online · 1 day',kind:'Certificate',desc:'Comprehensive one-day virtual course: halal principles, standards, supply chain and compliance.',dates:[['2027-01-14',4,20],['2027-02-11',12,20],['2027-03-11',18,20]]},
+ {id:'hcc-onsite',name:'Halal Compliance Course',mode:'Onsite · 6 days over 6 months',kind:'Certificate',desc:'One day a month at the training centre in Markfield or in-house at your organisation, plus workplace hours.',dates:[['2027-01-20',3,12],['2027-04-21',9,12]]},
+ {id:'master',name:'Halal Auditing & HACCP Masterclass',mode:'1 day',kind:'CPD',desc:'One-day course for auditors, QA managers and food safety staff.',dates:[['2027-01-28',6,16],['2027-03-25',14,16]]},
+ {id:'stun',name:'Principles of stunning, animal welfare, slaughter and further processing',mode:'1 to 2 days',kind:'CPD',desc:'For abattoir, processing and QA staff.',dates:[['2027-02-18',2,14]]},
+ {id:'slaughter',name:'Certificate of Competence: Slaughter Man and Animal Welfare',mode:'Course + practical training',kind:'Certificate',desc:'Classroom training followed by supervised practical training in an approved abattoir.',dates:[['2027-03-04',5,10]]}
+];
+const CERTS = {
+ 'TC-26-0412':{name:'Yusuf Rahman',org:'Midlands Poultry Ltd',course:'Halal Compliance Course',date:'2026-10-08',cpd:7,status:'valid'},
+ 'TC-26-0388':{name:'Aisha Begum',org:'Barakah Foods Ltd',course:'Halal Auditing & HACCP Masterclass',date:'2026-06-25',cpd:7,status:'valid'},
+ 'TC-25-0217':{name:'Imran Shah',org:'West Mercia Abattoir',course:'Certificate of Competence: Slaughter Man and Animal Welfare',date:'2025-09-12',cpd:0,status:'valid'},
+ 'TC-23-0091':{name:'Daniel Hughes',org:'Northern Halal Meats',course:'Principles of stunning, animal welfare, slaughter and further processing',date:'2023-11-20',cpd:14,status:'renew',note:'Completed in 2023. Refresher recommended every 3 years.'}
+};
+const BOOKINGS = [
+ ['Sara Ali','Crescent Bakery','paid','attended'],['Tom Price','Green Lane Butchers','paid','attended'],['Hamza Iqbal','Gulf Export Poultry Ltd','inv','attended'],
+ ['Fatima Noor','Pure Glow Cosmetics','paid','attended'],['Kamal Uddin','Medina Meats Wholesale','inv','absent'],['Laura Evans','Olive & Ember Pizza','paid','attended'],
+ ['Bilal Khan','Al-Noor Grill House','paid','attended'],['Nadia Hussain','Saffron Tea House','paid','attended']
+];
+const fmt = d => new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function courses(){
+  app.innerHTML = `<h1>Courses and dates</h1><p class="lead">Pick a date, book a place and pay online or by invoice. You get a confirmation email straight away and a reminder before the course.</p>
+  <div class="courses">${COURSES.map(c=>`<div class="card course"><span class="tag ${c.kind==='CPD'?'cpd':''}">${c.kind}</span><span class="tag">${c.mode}</span><h3>${c.name}</h3><div class="small">${c.desc}</div>
+   <div class="dates">${c.dates.map(([d,left,cap],i)=>`<div class="date"><div><b>${fmt(d)}</b><div class="seats ${left<=4?'low':''}">${left} of ${cap} places left</div></div><a class="btn sm" href="#/book/${c.id}/${i}">Book</a></div>`).join('')}</div></div>`).join('')}</div>`;
+}
+function book(id,i){
+  const c = COURSES.find(x=>x.id===id); const [d,left] = c.dates[+i];
+  app.innerHTML = `<a href="#/" class="small">← All courses</a><div class="grid2" style="margin-top:10px"><div class="card"><h2>Book: ${c.name}</h2><div class="small">${c.mode} · ${fmt(d)} · ${left} places left</div>
+   <label>Your name</label><input id="bn" placeholder="Full name as it should appear on the certificate">
+   <label>Organisation</label><input placeholder="Company name">
+   <label>Email</label><input type="email" placeholder="you@company.co.uk">
+   <label>Number of places</label><select><option>1</option><option>2</option><option>3</option><option>4</option></select>
+   <label>Payment</label><select><option>Pay now by card</option><option>Send an invoice to my company</option></select>
+   <p><button class="btn" id="bk">Confirm booking</button></p><div id="done"></div></div>
+   <div class="card"><h2>What happens next</h2><ol><li>Confirmation email with joining details${c.mode.startsWith('Online')?' and the online link':' and directions'}.</li><li>Reminder two days before.</li><li>Attendance recorded on the day.</li><li>Certificate emailed with a QR code anyone can scan to check it.</li><li>CPD hours added to your training record.</li></ol>
+   <p class="small">No more registration forms by email or chasing bank transfers. The training team sees every booking in one list.</p></div></div>`;
+  document.getElementById('bk').onclick = e => {e.target.disabled=true;const n=document.getElementById('bn').value||'Your name';
+   document.getElementById('done').innerHTML=`<div class="ok"><b>Booked</b>${esc(n)}, your place on ${fmt(d)} is confirmed. Booking ref B-2711-031. This is a demo, so no email was sent and no payment was taken.</div>`};
+}
+function qrPattern(seed){let s=seed.split('').reduce((a,c)=>a+c.charCodeAt(0),0);let h='';for(let k=0;k<49;k++){s=(s*9301+49297)%233280;const r=Math.floor(k/7),col=k%7;const finder=(r<2&&col<2)||(r<2&&col>4)||(r>4&&col<2);h+=`<i class="${finder||s/233280>.5?'':'w'}"></i>`}return h}
+function check(id){
+  app.innerHTML = `<div class="grid2"><div><h1>Check a training certificate</h1><p class="lead">Employers, certifiers and auditors can confirm a person really completed a course. Enter the certificate number, or scan the QR code on the certificate.</p>
+   <div class="search"><input id="cn" placeholder="e.g. TC-26-0412" value="${id||''}"><button class="btn" id="cb">Check</button></div>
+   <p class="small">Try: ${Object.keys(CERTS).map(k=>`<a href="#/check/${k}">${k}</a>`).join(' · ')} · or a made-up number</p><div id="res"></div></div>
+   <div><div class="certprev"><div class="t">Certificate of completion</div><div class="n">${id&&CERTS[id]?CERTS[id].name:'Yusuf Rahman'}</div><div class="small">${id&&CERTS[id]?CERTS[id].course:'Halal Compliance Course'}</div><div class="qr">${qrPattern(id||'x')}</div><div class="small">Scan to check · ${id&&CERTS[id]?id:'TC-26-0412'}</div></div>
+   <p class="small" style="text-align:center">Every certificate carries its own QR code, so a forged or edited certificate is caught by one scan.</p></div></div>`;
+  const go = () => {const v=document.getElementById('cn').value.trim().toUpperCase();if(v&&v!==id)location.hash='#/check/'+v;else show(v)};
+  document.getElementById('cb').onclick = go; document.getElementById('cn').onkeydown = e=>{if(e.key==='Enter')go()};
+  if(id)show(id);
+}
+function show(id){
+  const c = CERTS[id], r = document.getElementById('res');
+  if(!c){r.innerHTML=`<div class="result bad"><div class="big">No certificate found</div><p>There is no certificate with the number ${esc(id)}. If someone has shown you this certificate, ask the training team to confirm it.</p></div>`;return}
+  r.innerHTML = `<div class="result ${c.status==='valid'?'valid':'bad'}"><div class="big">${c.status==='valid'?'✓ Genuine certificate':'Genuine, refresher due'}</div>
+   <dl><dt>Name</dt><dd>${c.name}</dd><dt>Organisation</dt><dd>${c.org}</dd><dt>Course</dt><dd>${c.course}</dd><dt>Completed</dt><dd>${fmt(c.date)}</dd>${c.cpd?`<dt>CPD hours</dt><dd>${c.cpd}</dd>`:''}<dt>Certificate no.</dt><dd>${id}</dd></dl>${c.note?`<p class="small">${c.note}</p>`:''}</div>`;
+}
+function staff(){
+  const opts = COURSES.flatMap(c=>c.dates.map(([d,l,cap],i)=>({k:c.id+'/'+i,t:`${c.name} · ${new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`,booked:cap-l,cap})));
+  const booked = COURSES.reduce((a,c)=>a+c.dates.reduce((b,[,l,cap])=>b+cap-l,0),0);
+  app.innerHTML = `<div class="note">The training team's side. Every booking, payment and certificate in one place, instead of forms by email and a spreadsheet.</div>
+  <div class="kpis"><div class="kpi"><b>${booked}</b><span>Places booked (next 4 months)</span></div><div class="kpi"><b>3</b><span>Invoices to chase</span></div><div class="kpi"><b>212</b><span>Certificates issued to date</span></div><div class="kpi"><b>14</b><span>Refreshers due (contact list ready)</span></div></div>
+  <h2>Course date: <select class="course">${opts.map(o=>`<option>${o.t} (${o.booked}/${o.cap})</option>`).join('')}</select></h2>
+  <p class="small">Last session: Halal Compliance Course (online), 12 Nov 2026. Tick attendance, then issue every certificate in one click. Each one gets its number, its QR code and goes into the learner's training record.</p>
+  <table><thead><tr><th>Learner</th><th>Organisation</th><th>Payment</th><th>Attendance</th><th>Certificate</th></tr></thead><tbody>${BOOKINGS.map(([n,o,p,a],i)=>`<tr><td><b>${n}</b></td><td>${o}</td><td><span class="pill ${p}">${p==='paid'?'Paid by card':'Invoice sent'}</span></td><td>${a==='attended'?'✓ Attended':'Absent'}</td><td class="c">${a==='attended'?'<span class="small">Ready to issue</span>':'<span class="small">Offer a new date</span>'}</td></tr>`).join('')}</tbody></table>
+  <p><button class="btn green" id="iss">Issue ${BOOKINGS.filter(b=>b[3]==='attended').length} certificates</button></p>`;
+  document.getElementById('iss').onclick = e => {e.target.disabled=true;let k=500;document.querySelectorAll('td.c').forEach((td,i)=>{if(BOOKINGS[i][3]==='attended')td.innerHTML=`<span class="pill issued">TC-26-0${k++} emailed</span>`});e.target.textContent='Certificates issued (demo, nothing sent)'};
+}
+function render(){
+  const [,page,a,b] = (location.hash||'#/').split('/');
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.nav===(page==='book'?'':page||'')));
+  if(!page)courses(); else if(page==='book')book(a,b); else if(page==='check')check(a); else if(page==='staff')staff();
+  window.scrollTo(0,0);
+}
+window.onhashchange = render; render();
+</script>
+</body>
+</html>
