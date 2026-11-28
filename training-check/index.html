@@ -57,6 +57,19 @@ td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
 .pill.paid{background:var(--green2);color:var(--green)}.pill.inv{background:#F6EEDC;color:#7A5A16}.pill.issued{background:var(--navy2);color:var(--navy)}
 .note{background:#fff;border-left:4px solid var(--navy);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--muted);margin:0 0 18px}
 select.course{width:auto;min-width:260px}
+
+.fab{position:fixed;right:20px;bottom:20px;background:#5B3FB0;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:9}
+.chat{position:fixed;right:20px;bottom:76px;width:360px;max-width:calc(100vw - 40px);height:520px;max-height:calc(100vh - 110px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;z-index:9}
+.chat.open{display:flex}
+.chat .hd{background:#5B3FB0;color:#fff;padding:12px 14px;font-weight:800}.chat .hd span{display:block;font-weight:500;font-size:12px;opacity:.85}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#FAF9FD}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.4}
+.m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.m.me{background:#5B3FB0;color:#fff;align-self:flex-end}
+.m.ar{direction:rtl;text-align:right}
+.sug{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+.sug button{background:#EDE7FB;color:#5B3FB0;border:0;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.in input{flex:1}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}table{font-size:13px}}
 </style>
@@ -69,6 +82,11 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
 </div></div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer>Demo · built by AYD Technologies · sample data only</footer>
+<button class="fab" id="fab">✦ Ask the assistant</button>
+<div class="chat" id="chat"><div class="hd">✦ Training assistant<span>Dates, bookings, payments, joining links and certificates. Questions about course content go to your trainer.</span></div>
+<div class="msgs" id="msgs"></div>
+<div class="sug" id="sug"></div>
+<div class="in"><input id="ci" placeholder="Type a question…"><button class="btn sm" id="cs">Send</button></div></div>
 <script>
 const COURSES = [
  {id:'hcc-online',name:'Halal Compliance Course',mode:'Online · 1 day',kind:'Certificate',desc:'Comprehensive one-day virtual course: halal principles, standards, supply chain and compliance.',dates:[['2027-01-14',4,20],['2027-02-11',12,20],['2027-03-11',18,20]]},
@@ -133,12 +151,35 @@ function staff(){
   const booked = COURSES.reduce((a,c)=>a+c.dates.reduce((b,[,l,cap])=>b+cap-l,0),0);
   app.innerHTML = `<div class="note">The training team's side. Every booking, payment and certificate in one place, instead of forms by email and a spreadsheet.</div>
   <div class="kpis"><div class="kpi"><b>${booked}</b><span>Places booked (next 4 months)</span></div><div class="kpi"><b>3</b><span>Invoices to chase</span></div><div class="kpi"><b>212</b><span>Certificates issued to date</span></div><div class="kpi"><b>14</b><span>Refreshers due (contact list ready)</span></div></div>
+  <div class="note" style="border-color:#5B3FB0">✦ <b>Assistant this month:</b> 46 learner questions answered automatically (dates, joining links, certificates, invoices); 5 passed to the team. Try it with the button at the bottom right.</div>
   <h2>Course date: <select class="course">${opts.map(o=>`<option>${o.t} (${o.booked}/${o.cap})</option>`).join('')}</select></h2>
   <p class="small">Last session: Halal Compliance Course (online), 12 Nov 2026. Tick attendance, then issue every certificate in one click. Each one gets its number, its QR code and goes into the learner's training record.</p>
   <table><thead><tr><th>Learner</th><th>Organisation</th><th>Payment</th><th>Attendance</th><th>Certificate</th></tr></thead><tbody>${BOOKINGS.map(([n,o,p,a],i)=>`<tr><td><b>${n}</b></td><td>${o}</td><td><span class="pill ${p}">${p==='paid'?'Paid by card':'Invoice sent'}</span></td><td>${a==='attended'?'✓ Attended':'Absent'}</td><td class="c">${a==='attended'?'<span class="small">Ready to issue</span>':'<span class="small">Offer a new date</span>'}</td></tr>`).join('')}</tbody></table>
   <p><button class="btn green" id="iss">Issue ${BOOKINGS.filter(b=>b[3]==='attended').length} certificates</button></p>`;
   document.getElementById('iss').onclick = e => {e.target.disabled=true;let k=500;document.querySelectorAll('td.c').forEach((td,i)=>{if(BOOKINGS[i][3]==='attended')td.innerHTML=`<span class="pill issued">TC-26-0${k++} emailed</span>`});e.target.textContent='Certificates issued (demo, nothing sent)'};
 }
+
+const SUG=['When is the next course?','How do I pay?','Where is my certificate?','I need the joining link','Can I change my date?','متى الدورة القادمة؟'];
+function answer(q){
+  const t=q.toLowerCase();
+  const next=COURSES.map(c=>({n:c.name+' ('+c.mode.split(' ·')[0]+')',d:c.dates[0][0],l:c.dates[0][1]})).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,3);
+  if(/[؀-ۿ]/.test(q))return{ar:1,t:`الدورة القادمة: ${next[0].n} يوم ${new Date(next[0].d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}. بقي ${next[0].l} مقاعد. هل تريد أن أحجز لك مكاناً؟`};
+  if(/next|date|when|upcoming|course/.test(t))return{t:'The next dates are:<br>'+next.map(x=>`• ${x.n}: ${fmt(x.d)} (${x.l} places left)`).join('<br>')+'<br><a href="#/">Book a place →</a>'};
+  if(/pay|invoice|card|price|cost|fee/.test(t))return{t:'You can pay by card when you book, or choose "Send an invoice to my company". Invoices are sent the same day. For prices, the training team will confirm, so I\'ve flagged your question to them.'};
+  if(/certificate|cert|lost/.test(t))return{t:'Certificates are emailed after the course once attendance is confirmed. If yours hasn\'t arrived, tell me your email and I\'ll resend it. Anyone can check a certificate on the <a href="#/check">Check a certificate</a> page.'};
+  if(/link|join|zoom|teams|online/.test(t))return{t:'The joining link is emailed two days before an online course. I\'ve just resent it to the email on your booking (demo: nothing was sent).'};
+  if(/change|move|transfer|cancel|refund|another date/.test(t))return{t:'I can ask the training team to move you to another date. Which date would you prefer? I\'ve opened a request for them (demo).'};
+  if(/where|address|venue|parking|location/.test(t))return{t:'Onsite courses are at the training centre, Ratby Lane, Markfield, Leicestershire LE67 9SY. Joining details come with your confirmation email.'};
+  if(/cpd|hours/.test(t))return{t:'CPD hours are shown on your certificate and added to your training record. One-day courses usually count as 7 hours.'};
+  return{t:'I\'ll pass this to the training team and they\'ll reply by email. (I only handle dates, bookings, payments, joining links and certificates; questions about the course itself go to your trainer.)'};
+}
+const msgs=document.getElementById('msgs'),chat=document.getElementById('chat');
+function say(text,cls){msgs.insertAdjacentHTML('beforeend',`<div class="m ${cls}">${text}</div>`);msgs.scrollTop=msgs.scrollHeight}
+function ask(q){if(!q.trim())return;say(esc(q),'me');setTimeout(()=>{const a=answer(q);say(a.t,'bot'+(a.ar?' ar':''))},500)}
+document.getElementById('sug').innerHTML=SUG.map(x=>`<button>${x}</button>`).join('');
+document.getElementById('sug').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+document.getElementById('fab').onclick=()=>{chat.classList.toggle('open');if(!msgs.children.length)say('Hello! I can help with course dates, bookings, payments, joining links and certificates. Answers in English, Arabic or Urdu. What do you need?','bot')};
+const ci=document.getElementById('ci');document.getElementById('cs').onclick=()=>{ask(ci.value);ci.value=''};ci.onkeydown=e=>{if(e.key==='Enter'){ask(ci.value);ci.value=''}};
 function render(){
   const [,page,a,b] = (location.hash||'#/').split('/');
   document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.nav===(page==='book'?'':page||'')));

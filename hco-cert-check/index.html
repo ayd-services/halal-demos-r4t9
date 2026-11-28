@@ -72,6 +72,26 @@ textarea,select,input.f{width:100%;font:inherit;padding:9px 11px;border:1px soli
 label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
 .ok{background:var(--green2);color:var(--green);padding:12px 14px;border-radius:10px;font-weight:700;margin-top:12px}
 .note{background:#fff;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--muted);margin:0 0 18px}
+
+.ai{display:inline-block;background:#EDE7FB;color:#5B3FB0;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo{background:#E9E4DA;border-radius:12px;padding:14px;cursor:pointer;border:2px solid transparent}
+.photo.on{border-color:var(--green)}
+.paper{background:#FFFDF6;border:1px solid #D9CFB8;padding:12px;transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(0,0,0,.18);font-size:11px;line-height:1.35;text-align:center;min-height:150px}
+.paper .t{font-weight:800;letter-spacing:.12em;font-size:9.5px;color:#7A6A3A}
+.paper .n{font-weight:800;font-size:13px;margin:6px 0}
+.paper.fake{transform:rotate(2deg);font-family:Georgia,serif}.paper.fake .t{letter-spacing:.02em;color:#2B6CB0;transform:scaleX(1.25)}
+.label{background:#fff;border:1px solid #CCC;padding:10px;transform:rotate(1deg);box-shadow:0 4px 10px rgba(0,0,0,.15);font-size:11px;line-height:1.35;min-height:150px}
+.label b{display:block;font-size:12.5px;margin-bottom:4px}
+.reading{display:flex;align-items:center;gap:10px;color:#5B3FB0;font-weight:700;padding:18px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:#5B3FB0;animation:p 1s infinite}@keyframes p{50%{opacity:.25}}
+.found{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin:10px 0}
+.found span{color:var(--muted)}
+.flag{border-left:4px solid var(--amber);background:var(--amber2);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+.flag.ok{border-color:var(--green);background:var(--green2)}
+.flag b{display:block}
+.disc{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media(max-width:760px){.photos{grid-template-columns:1fr}}
 footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
 @media(max-width:760px){.cert,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}dl{grid-template-columns:120px 1fr}.hero h1{font-size:23px}}
 </style>
@@ -84,6 +104,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
     <nav>
       <a href="#/" data-nav="search">Check a business</a>
       <a href="#/scan/DEMO-0142" data-nav="scan">Scan a certificate</a>
+      <a href="#/ai-reader" data-nav="ai-reader">✦ AI certificate reader</a>
+      <a href="#/ai-label" data-nav="ai-label">✦ AI label check</a>
       <a href="#/report" data-nav="report">Report a concern</a>
       <a href="#/staff" data-nav="staff">Certifier view</a>
     </nav>
@@ -188,11 +210,44 @@ function staff(){
 }
 const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 app.onclick = e => {const r=e.target.closest('[data-id]');if(r)location.hash='#/cert/'+r.dataset.id;const s=e.target.closest('[data-scan]');if(s)location.hash='#/scan/'+s.dataset.scan};
+
+const SAMPLES = [
+ {k:'a',cls:'',title:'HALAL CERTIFICATE',name:'Al-Noor Grill House',lines:['Leicester LE5 3AB','Certificate no. DEMO-0142','Valid 01/03/2026 to 28/02/2027'],read:{name:'Al-Noor Grill House',no:'DEMO-0142',issuer:'Certifier (logo + signature found)',dates:'1 Mar 2026 to 28 Feb 2027'},verdict:'valid',msg:'Matches the certifier\'s records. Certificate valid until 28 Feb 2027.'},
+ {k:'b',cls:'',title:'HALAL CERTIFICATE',name:'Spice Route Kitchen',lines:['Manchester M14 5QL','Certificate no. DEMO-0098','Valid 01/10/2025 to 30/09/2026'],read:{name:'Spice Route Kitchen',no:'DEMO-0098',issuer:'Certifier (logo + signature found)',dates:'1 Oct 2025 to 30 Sep 2026'},verdict:'expired',msg:'Genuine certificate, but it ended on 30 Sep 2026. It should no longer be on display.'},
+ {k:'c',cls:'fake',title:'HALAL CERTIFIED',name:'Royal Kebab House',lines:['Birmingham B12','Cert No: DEMO-0199','Valid until 2027'],read:{name:'Royal Kebab House',no:'DEMO-0199',issuer:'Logo found, no signature',dates:'"Valid until 2027" (no start date)'},verdict:'suspended',msg:'No certificate DEMO-0199 in the certifier\'s records, and no business with this name. The layout and lettering don\'t match the genuine template. Possibly fake.'}
+];
+function paper(x){return `<div class="paper ${x.cls}"><div class="t">${x.title}</div><div class="n">${x.name}</div>${x.lines.map(l=>`<div>${l}</div>`).join('')}<div style="margin-top:8px;font-size:18px">☪</div></div>`}
+function aiReader(k){
+  const x = SAMPLES.find(s=>s.k===k);
+  app.innerHTML = `<span class="ai">✦ AI</span><h2>AI certificate reader</h2><p class="small" style="max-width:700px">Take a photo of any certificate: on a restaurant wall, in a supplier's email, or a PDF from an importer. The AI reads it and checks it against the certifier's records. It also works on old certificates that have no QR code.</p>
+  <div class="grid2" style="margin-top:14px"><div class="card"><h4 style="margin-top:0">Pick a sample photo</h4><div class="photos">${SAMPLES.map(s=>`<div class="photo ${s.k===k?'on':''}" data-photo="${s.k}">${paper(s)}</div>`).join('')}</div>
+   <p class="small" style="margin-top:12px">In the real version you upload your own photo or PDF. This demo uses three samples.</p></div>
+   <div class="card" id="out">${x?'<div class="reading"><span class="dot"></span>Reading the certificate…</div>':'<p class="small">Pick a photo to see what the AI reads.</p>'}</div></div>`;
+  if(x)setTimeout(()=>{const o=document.getElementById('out');if(!o)return;
+   o.innerHTML=`<h4 style="margin-top:0">What the AI read</h4><div class="found"><span>Business</span><b>${x.read.name}</b><span>Certificate no.</span><b>${x.read.no}</b><span>Issuer</span><b>${x.read.issuer}</b><span>Dates</span><b>${x.read.dates}</b></div>
+   <div class="status ${x.verdict}" style="margin:12px 0 0"><div class="big" style="font-size:22px">${x.verdict==='valid'?'✓ Valid':x.verdict==='expired'?'! Expired':'✕ No match'}</div><div class="sub">${x.msg}</div></div>
+   ${x.verdict!=='valid'?'<p style="margin-top:12px"><a class="btn red" href="#/report">Send to the certifier as a report</a></p>':''}`},1300);
+}
+const LABELS = [
+ {k:'g',name:'Fruit Gummies 150g',ing:'Glucose syrup, sugar, gelatine, citric acid, colour (carmine), glazing agent (carnauba wax).',flags:[['Gelatine','Source not stated. It can come from pork or beef. Ask the supplier for the gelatine\'s halal certificate.'],['Carmine (E120)','Made from insects. Halal standards differ on it. Check against the standard this product is certified to.']],ok:'Glucose syrup, sugar, citric acid, carnauba wax (plant).'},
+ {k:'b',name:'Chocolate Biscuits 300g',ing:'Wheat flour, sugar, palm oil, cocoa powder, emulsifier (E471), flavouring, raising agent, salt.',flags:[['Emulsifier E471','Can be made from animal or plant fat. Ask for the supplier\'s source declaration.'],['Flavouring','Flavourings can use alcohol as a carrier. Ask for the flavouring specification.']],ok:'Wheat flour, sugar, palm oil, cocoa powder, raising agent, salt.'},
+ {k:'c',name:'Vegetable Crisps 90g',ing:'Potatoes, sunflower oil, salt, paprika extract (E160c).',flags:[],ok:'All ingredients are plant or mineral.'}
+];
+function aiLabel(k){
+  const x = LABELS.find(s=>s.k===k);
+  app.innerHTML = `<span class="ai">✦ AI</span><h2>AI label check</h2><p class="small" style="max-width:700px">An auditor photographs a product label. The AI reads the ingredients and flags anything that needs a closer look, with the question to ask the supplier. It prepares the auditor's work. It never gives the halal decision itself.</p>
+  <div class="grid2" style="margin-top:14px"><div class="card"><h4 style="margin-top:0">Pick a sample label</h4><div class="photos">${LABELS.map(s=>`<div class="photo ${s.k===k?'on':''}" data-label="${s.k}"><div class="label"><b>${s.name}</b>Ingredients: ${s.ing}</div></div>`).join('')}</div></div>
+   <div class="card" id="out">${x?'<div class="reading"><span class="dot"></span>Reading the label…</div>':'<p class="small">Pick a label to see what the AI flags.</p>'}</div></div>`;
+  if(x)setTimeout(()=>{const o=document.getElementById('out');if(!o)return;
+   o.innerHTML=`<h4 style="margin-top:0">${x.name}</h4>${x.flags.length?`<p><b>${x.flags.length} item${x.flags.length>1?'s':''} to check</b></p>`+x.flags.map(([a,b])=>`<div class="flag"><b>${a}</b>${b}</div>`).join(''):'<div class="flag ok"><b>No doubtful ingredients found</b>The auditor still confirms.</div>'}
+   <div class="flag ok"><b>No concern</b>${x.ok}</div><p class="disc">Draft for the auditor. The AI does not issue a halal ruling; the certifier's auditor and Sharia board decide.</p>`},1300);
+}
+app.addEventListener('click',e=>{const p=e.target.closest('[data-photo]');if(p)location.hash='#/ai-reader/'+p.dataset.photo;const l=e.target.closest('[data-label]');if(l)location.hash='#/ai-label/'+l.dataset.label});
 function render(){
   const [,page,arg] = (location.hash||'#/').split('/');
   hero.style.display = (!page)?'':'none';
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===({'':'search',cert:'search'}[page||'']??page)));
-  if(!page)search(); else if(page==='cert')cert(arg); else if(page==='scan')scan(arg); else if(page==='report')report(arg); else if(page==='staff')staff();
+  if(!page)search(); else if(page==='cert')cert(arg); else if(page==='scan')scan(arg); else if(page==='report')report(arg); else if(page==='staff')staff(); else if(page==='ai-reader')aiReader(arg); else if(page==='ai-label')aiLabel(arg);
   window.scrollTo(0,0);
 }
 window.onhashchange = render; chips(); render();
